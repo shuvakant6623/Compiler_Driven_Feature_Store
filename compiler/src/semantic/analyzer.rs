@@ -1,7 +1,7 @@
-use crate::semantic::symbol_table::table::{SymbolTable};
-use crate::semantic::symbol_table::symbol::{Symbol, SymbolKind, Type};
-use crate::semantic::errors::SemanticError;
 use crate::parser::ast::Identifier;
+use crate::semantic::errors::SemanticError;
+use crate::semantic::symbol_table::symbol::{Symbol, SymbolKind, Type};
+use crate::semantic::symbol_table::table::SymbolTable;
 
 pub struct Analyzer {
     pub symbol_table: SymbolTable,
@@ -36,9 +36,10 @@ impl Analyzer {
         match self.symbol_table.lookup(name) {
             Some(sym) => sym.ty.clone(),
             None => {
-                self.errors.push(
-                    SemanticError::new(&format!("Variable '{}' not declared", name))
-                );
+                self.errors.push(SemanticError::new(&format!(
+                    "Variable '{}' not declared",
+                    name
+                )));
                 Type::Unknown
             }
         }

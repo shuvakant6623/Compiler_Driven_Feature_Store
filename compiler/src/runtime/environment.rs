@@ -1,6 +1,6 @@
-use std::collections::HashMap;
-use crate::runtime::value::Value;
 use crate::runtime::error::RuntimeError;
+use crate::runtime::value::Value;
+use std::collections::HashMap;
 
 pub struct Environment {
     scopes: Vec<HashMap<String, Value>>,

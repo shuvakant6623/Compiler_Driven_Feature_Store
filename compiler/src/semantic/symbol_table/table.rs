@@ -9,7 +9,7 @@ pub struct SymbolTable {
 impl SymbolTable {
     pub fn new() -> Self {
         SymbolTable {
-            scopes: vec![Scope::new()], 
+            scopes: vec![Scope::new()],
         }
     }
 

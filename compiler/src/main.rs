@@ -1,14 +1,14 @@
 mod lexer;
 mod parser;
-mod semantic;
 mod runtime;
+mod semantic;
 
 use crate::lexer::lexer::Lexer;
-use crate::parser::parser::Parser;
 use crate::parser::ast::Value as AST_Value;
+use crate::parser::parser::Parser;
 use crate::semantic::analyzer::Analyzer;
-use crate::semantic::symbol_table::symbol::Type;
 use crate::semantic::errors::SemanticError;
+use crate::semantic::symbol_table::symbol::Type;
 
 // Runtime
 use crate::runtime::evaluator::Evaluator;
@@ -81,12 +81,10 @@ fn main() {
                         };
 
                         if left_ty != right_ty {
-                            analyzer.errors.push(SemanticError::new(
-                                &format!(
-                                    "Type mismatch: {:?} vs {:?} in '{} op {:?}'",
-                                    left_ty, right_ty, left.0, right
-                                ),
-                            ));
+                            analyzer.errors.push(SemanticError::new(&format!(
+                                "Type mismatch: {:?} vs {:?} in '{} op {:?}'",
+                                left_ty, right_ty, left.0, right
+                            )));
                         }
                     }
                 }
@@ -122,7 +120,10 @@ fn main() {
                             let left_val = match evaluator.env.get(left_name) {
                                 Some(v) => v.clone(),
                                 None => {
-                                    println!("❌ Runtime Error: Undefined variable '{}'", left_name);
+                                    println!(
+                                        "❌ Runtime Error: Undefined variable '{}'",
+                                        left_name
+                                    );
                                     continue;
                                 }
                             };

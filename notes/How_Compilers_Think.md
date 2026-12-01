@@ -1,4 +1,4 @@
-# How a Compiler Thinks (My Understanding)
+`# How a Compiler Thinks (My Understanding)
 
 ## Introduction
 
@@ -342,4 +342,4 @@ And make it:
 I think the biggest realization for me is:
 
 > A compiler is not just translating code  
-> It is enforcing correctness before execution
+> It is enforcing correctness before execution`

@@ -1,6 +1,6 @@
 use crate::runtime::environment::Environment;
-use crate::runtime::value::Value;
 use crate::runtime::error::RuntimeError;
+use crate::runtime::value::Value;
 
 use crate::parser::ast::{Expr, Stmt};
 
@@ -20,12 +20,10 @@ impl Evaluator {
             crate::parser::ast::Value::Integer(i) => Ok(Value::Int(*i)),
             crate::parser::ast::Value::Float(f) => Ok(Value::Float(*f)),
             crate::parser::ast::Value::Text(s) => Ok(Value::String(s.clone())),
-            crate::parser::ast::Value::Identifier(name) => {
-                match self.env.get(name) {
-                    Some(v) => Ok(v.clone()),
-                    None => Err(RuntimeError::UndefinedVariable(name.clone())),
-                }
-            }
+            crate::parser::ast::Value::Identifier(name) => match self.env.get(name) {
+                Some(v) => Ok(v.clone()),
+                None => Err(RuntimeError::UndefinedVariable(name.clone())),
+            },
         }
     }
 
@@ -36,7 +34,9 @@ impl Evaluator {
                 (Value::Float(a), Value::Float(b)) => Ok(Value::Float(a + b)),
                 (Value::Int(a), Value::Float(b)) => Ok(Value::Float(a as f64 + b)),
                 (Value::Float(a), Value::Int(b)) => Ok(Value::Float(a + b as f64)),
-                _ => Err(RuntimeError::TypeMismatch("Invalid types for +".to_string())),
+                _ => Err(RuntimeError::TypeMismatch(
+                    "Invalid types for +".to_string(),
+                )),
             },
 
             "-" => match (left, right) {
@@ -44,7 +44,9 @@ impl Evaluator {
                 (Value::Float(a), Value::Float(b)) => Ok(Value::Float(a - b)),
                 (Value::Int(a), Value::Float(b)) => Ok(Value::Float(a as f64 - b)),
                 (Value::Float(a), Value::Int(b)) => Ok(Value::Float(a - b as f64)),
-                _ => Err(RuntimeError::TypeMismatch("Invalid types for -".to_string())),
+                _ => Err(RuntimeError::TypeMismatch(
+                    "Invalid types for -".to_string(),
+                )),
             },
 
             "*" => match (left, right) {
@@ -52,7 +54,9 @@ impl Evaluator {
                 (Value::Float(a), Value::Float(b)) => Ok(Value::Float(a * b)),
                 (Value::Int(a), Value::Float(b)) => Ok(Value::Float(a as f64 * b)),
                 (Value::Float(a), Value::Int(b)) => Ok(Value::Float(a * b as f64)),
-                _ => Err(RuntimeError::TypeMismatch("Invalid types for *".to_string())),
+                _ => Err(RuntimeError::TypeMismatch(
+                    "Invalid types for *".to_string(),
+                )),
             },
 
             "/" => match (left, right) {
@@ -64,7 +68,9 @@ impl Evaluator {
                 (Value::Int(a), Value::Float(b)) => Ok(Value::Float(a as f64 / b)),
                 (Value::Float(a), Value::Int(b)) => Ok(Value::Float(a / b as f64)),
 
-                _ => Err(RuntimeError::TypeMismatch("Invalid types for /".to_string())),
+                _ => Err(RuntimeError::TypeMismatch(
+                    "Invalid types for /".to_string(),
+                )),
             },
 
             "==" => Ok(Value::Bool(left == right)),
@@ -75,7 +81,9 @@ impl Evaluator {
                 (Value::Float(a), Value::Float(b)) => Ok(Value::Bool(a > b)),
                 (Value::Int(a), Value::Float(b)) => Ok(Value::Bool((a as f64) > b)),
                 (Value::Float(a), Value::Int(b)) => Ok(Value::Bool(a > b as f64)),
-                _ => Err(RuntimeError::TypeMismatch("Invalid types for >".to_string())),
+                _ => Err(RuntimeError::TypeMismatch(
+                    "Invalid types for >".to_string(),
+                )),
             },
 
             "<" => match (left, right) {
@@ -83,10 +91,15 @@ impl Evaluator {
                 (Value::Float(a), Value::Float(b)) => Ok(Value::Bool(a < b)),
                 (Value::Int(a), Value::Float(b)) => Ok(Value::Bool((a as f64) < b)),
                 (Value::Float(a), Value::Int(b)) => Ok(Value::Bool(a < b as f64)),
-                _ => Err(RuntimeError::TypeMismatch("Invalid types for <".to_string())),
+                _ => Err(RuntimeError::TypeMismatch(
+                    "Invalid types for <".to_string(),
+                )),
             },
 
-            _ => Err(RuntimeError::TypeMismatch(format!("Unknown operator {}", op))),
+            _ => Err(RuntimeError::TypeMismatch(format!(
+                "Unknown operator {}",
+                op
+            ))),
         }
     }
 
@@ -94,7 +107,11 @@ impl Evaluator {
         match expr {
             Expr::Value(v) => self.eval_value(v),
 
-            Expr::Binary { left, operator, right } => {
+            Expr::Binary {
+                left,
+                operator,
+                right,
+            } => {
                 let left_val = self.eval_expr(left)?;
                 let right_val = self.eval_expr(right)?;
                 self.eval_binary(left_val, operator, right_val)
@@ -105,7 +122,6 @@ impl Evaluator {
     pub fn eval_stmt(&mut self, stmt: &Stmt) -> Result<(), RuntimeError> {
         match stmt {
             Stmt::Let(name, expr) => {
-
                 let value = self.eval_expr(expr)?;
                 self.env.set(name.clone(), value);
                 Ok(())

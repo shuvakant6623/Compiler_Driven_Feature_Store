@@ -11,9 +11,9 @@ pub enum SymbolKind {
     Variable,
 }
 
-#[derive(Debug, Clone)] 
+#[derive(Debug, Clone)]
 pub struct Symbol {
-    pub name: String, 
+    pub name: String,
     pub kind: SymbolKind,
     pub ty: Type,
 }

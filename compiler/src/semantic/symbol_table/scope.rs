@@ -1,5 +1,5 @@
-use std::collections::HashMap;
 use super::symbol::Symbol;
+use std::collections::HashMap;
 
 #[derive(Debug)]
 pub struct Scope {
@@ -12,7 +12,7 @@ impl Scope {
             symbols: HashMap::new(),
         }
     }
-    
+
     pub fn insert(&mut self, symbol: Symbol) {
         self.symbols.insert(symbol.name.clone(), symbol);
     }
