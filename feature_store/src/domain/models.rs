@@ -47,6 +47,7 @@ pub struct Feature {
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Entity {
     pub id: Uuid,
+    pub project_id: Uuid,
     pub name: String,
     pub join_key: Vec<String>,
     pub description: Option<String>,
