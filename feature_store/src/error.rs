@@ -25,7 +25,6 @@ pub enum FeatureStoreError {
 
     #[error("Migration Error: {0}")]
     Migration(#[from] sqlx::migrate::MigrateError),
-    
-} 
+}
 
 pub type Result<T> = std::result::Result<T, FeatureStoreError>;

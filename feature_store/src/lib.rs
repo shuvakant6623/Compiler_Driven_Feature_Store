@@ -1,5 +1,5 @@
-pub mod domain;
-pub mod registry;
 pub mod config;
-pub mod error;
 pub mod database;
+pub mod domain;
+pub mod error;
+pub mod registry;
