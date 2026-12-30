@@ -1,3 +1,3 @@
-pub mod postgres;
 pub mod service;
 pub mod traits;
+pub mod postgres;

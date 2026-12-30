@@ -1,8 +1,8 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use uuid::Uuid;
 use serde_json::Value;
-#[derive(Debug, Serialize, Deserialize)]
+use uuid::Uuid;
+#[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct Project {
     pub id: Uuid,
     pub name: String,
@@ -10,7 +10,7 @@ pub struct Project {
     pub created_at: DateTime<Utc>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct DataSource {
     pub id: Uuid,
     pub project_id: Uuid,
@@ -21,7 +21,7 @@ pub struct DataSource {
     pub description: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct FeatureGroup {
     pub id: Uuid,
     pub project_id: Uuid,
@@ -34,7 +34,7 @@ pub struct FeatureGroup {
     pub feature_ids: Vec<Uuid>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct Feature {
     pub id: Uuid,
     pub name: String,
@@ -44,7 +44,7 @@ pub struct Feature {
     pub data_type: FeatureType,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct Entity {
     pub id: Uuid,
     pub project_id: Uuid,
@@ -53,7 +53,7 @@ pub struct Entity {
     pub description: Option<String>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct FeatureDefinition {
     id: Uuid,
     feature_id: Uuid,

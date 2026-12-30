@@ -22,6 +22,10 @@ pub enum FeatureStoreError {
 
     #[error("Serialization Error: {0}")]
     Serialization(#[from] serde_json::Error),
-}
+
+    #[error("Migration Error: {0}")]
+    Migration(#[from] sqlx::migrate::MigrateError),
+    
+} 
 
 pub type Result<T> = std::result::Result<T, FeatureStoreError>;
