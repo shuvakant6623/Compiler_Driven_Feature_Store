@@ -1,7 +1,7 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
-
+use serde_json::Value;
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Project {
     pub id: Uuid,
@@ -51,6 +51,17 @@ pub struct Entity {
     pub name: String,
     pub join_key: Vec<String>,
     pub description: Option<String>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct FeatureDefinition {
+    id: Uuid,
+    feature_id: Uuid,
+    version: u32,
+    data_type: FeatureType,
+    definition: Value,
+    definition_hash: String,
+    created_at: DateTime<Utc>,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq)]
