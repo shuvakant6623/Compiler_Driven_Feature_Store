@@ -5,6 +5,8 @@ pub struct AppConfig {
     pub max_connections: u32,
     pub min_connections: u32,
     pub acquire_timeout_secs: u64,
+    pub max_lifetime_secs: u64,
+    pub idle_timeout_secs: u64,
 }
 
 impl AppConfig {
@@ -20,11 +22,17 @@ impl AppConfig {
 
         let acquire_timeout_secs = Self::read_u64("DB_ACQUIRE_TIMEOUT_SECS", 30)?;
 
+        let max_lifetime_secs = Self::read_u64("DB_MAX_LIFETIME_SECS", 1800)?;
+
+        let idle_timeout_secs = Self::read_u64("DB_IDLE_TIMEOUT_SECS", 600)?;
+
         let config = Self {
             database_url,
             max_connections,
             min_connections,
             acquire_timeout_secs,
+            max_lifetime_secs,
+            idle_timeout_secs,
         };
 
         config.validate()?;
@@ -54,6 +62,18 @@ impl AppConfig {
         if self.acquire_timeout_secs == 0 {
             return Err(FeatureStoreError::Config(
                 "Acquire timeout must be greater than zero".to_string(),
+            ));
+        }
+
+        if self.max_lifetime_secs == 0 {
+            return Err(FeatureStoreError::Config(
+                "Maximum lifetime must be greater than zero".to_string(),
+            ));
+        }
+
+        if self.idle_timeout_secs == 0 {
+            return Err(FeatureStoreError::Config(
+                "Idle timeout must be greater than zero".to_string(),
             ));
         }
 
